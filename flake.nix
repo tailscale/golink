@@ -7,17 +7,35 @@
   };
 
   outputs =
-    { self
-    , nixpkgs
-    , systems
-    ,
+    {
+      self,
+      nixpkgs,
+      systems,
     }:
     let
-      eachSystem = f:
-        nixpkgs.lib.genAttrs (import systems) (system:
-          f (import nixpkgs {
-            system = system;
-          }));
+      goVersion = "1.27.5";
+      goHash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+      eachSystem =
+        f:
+        nixpkgs.lib.genAttrs (import systems) (
+          system:
+          f (
+            import nixpkgs {
+              inherit system;
+              overlays = [
+                (final: prev: {
+                  go_1_27 = prev.go_1_27.overrideAttrs {
+                    version = goVersion;
+                    src = prev.fetchurl {
+                      url = "https://go.dev/dl/go${goVersion}.src.tar.gz";
+                      hash = goHash;
+                    };
+                  };
+                })
+              ];
+            }
+          )
+        );
       tailscaleRev = self.rev or "";
     in
     {
@@ -53,10 +71,11 @@
       };
 
       nixosModules.default =
-        { config
-        , lib
-        , pkgs
-        , ...
+        {
+          config,
+          lib,
+          pkgs,
+          ...
         }:
         let
           cfg = config.services.golink;
@@ -152,7 +171,8 @@
                   args = [
                     "--sqlitedb ${cfg.databaseFile}"
                     "--control-url ${cfg.controlUrl}"
-                  ] ++ optionals cfg.verbose [ "--verbose" ];
+                  ]
+                  ++ optionals cfg.verbose [ "--verbose" ];
                 in
                 ''
                   ${optionalString (cfg.tailscaleAuthKeyFile != null) ''

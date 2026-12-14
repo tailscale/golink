@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  background-color: #1f1e1e;
+  color: #f7f5f4;
+}
+
+.bg-gray-100,
+.hover\:bg-gray-100:hover,
+.disabled\:bg-gray-100:disabled {
+  background-color: #2e2d2d;
+}
+
+.border-gray-200 { border-color: #444342; }
+.border-gray-300 { border-color: #807e7d; }
+
+input[type="text"] {
+  background-color: #232222;
+}
+
+input[type="text"]:focus {
+  border-color: #85aaf5;
+  --tw-ring-color: #85aaf5;
+}
+
+.text-gray-500 { color: #afacab; }
+.text-gray-700,
+.group:hover .group-hover\:text-gray-700 { color: #dad6d5; }
+
+.text-blue-600,
+.hover\:text-blue-500:hover { color: #85aaf5; }
+
+svg[fill="#000000"] { fill: currentColor; }
+.hover\:fill-blue-500:hover { fill: #85aaf5; }
+
+.text-red-500 { color: #f68f87; }
+.bg-orange-0 { background-color: #421719; }
+.border-orange-50 { border-color: #c44c34; }
+
+.prose {
+  --tw-prose-body: var(--tw-prose-invert-body);
+  --tw-prose-headings: var(--tw-prose-invert-headings);
+  --tw-prose-links: #85aaf5;
+  --tw-prose-bold: var(--tw-prose-invert-bold);
+  --tw-prose-code: var(--tw-prose-invert-code);
+  --tw-prose-pre-bg: var(--tw-prose-invert-pre-bg);
+  --tw-prose-td-borders: var(--tw-prose-invert-td-borders);
+}
